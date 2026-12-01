@@ -1,6 +1,11 @@
 # Homelab
 
-A modular, multi-purpose homelab infrastructure designed to run on both Proxmox LXC containers and Raspberry Pi devices. This project provides a comprehensive suite of self-hosted services including DNS management, reverse proxy, VPN access, and home automation, all orchestrated through Docker Compose with profile-based deployment.
+A homelab that runs on a Proxmox LXC server and a Raspberry Pi replica
+at each site. Docker Compose runs DNS (AdGuard Home over Unbound), a
+Caddy reverse proxy, home automation and a handful of other self-hosted
+services, and each host picks its role with a compose profile: `serv`
+on the server, `replica` on a Pi. Tailscale runs on the hosts
+themselves, outside the stack, for remote access.
 
 ## Project Structure
 

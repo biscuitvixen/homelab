@@ -19,9 +19,10 @@ containers. The proxy grants exactly one permission, `CONTAINERS=1`.
 
 ## Profile
 
-`serv` and `pi`, the same profiles watchtower had. Both `diun` and
-`docker-socket-proxy` come up together; Diun waits for the proxy to report
-healthy.
+`serv` only; the replicas run no Diun of their own, and this host
+watches their images on their behalf (see `configs/diun/watch.yml`).
+Both `diun` and `docker-socket-proxy` come up together; Diun waits for
+the proxy to report healthy.
 
 ## First-run setup
 
