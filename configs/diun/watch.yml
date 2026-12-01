@@ -19,17 +19,20 @@
   include_tags:
     - ^v?\d+\.\d+\.\d+$
 
-# Scarlet's CI publishes only a moving :latest tag, so the global
-# three-part-semver includeTags filter matches nothing and the Docker
-# provider records her as unwatched. Pinning the entry to :latest with
-# watch_repo off tracks that tag by digest instead, which is the right
-# signal for a continuously published image.
-- name: ghcr.io/biscuitvixen/scarlet:latest
-  watch_repo: false
+# Scarlet is pinned to a release tag and digest, so the digest of the tag
+# she runs never moves and the Docker provider never reports anything.
+# Scanning the repository for the newest release, as for mealie, is the
+# signal that a new version exists.
+- name: ghcr.io/biscuitvixen/scarlet
+  watch_repo: true
+  sort_tags: semver
+  max_tags: 1
+  include_tags:
+    - ^\d+\.\d+\.\d+$
 
 # The replicas run the arm build of unbound, a different image name from
 # the amd64 one running here. Diun does not run on the replicas, so this
 # host watches the image on their behalf. It publishes a moving :latest
-# only, hence tracking by digest like scarlet above.
+# only, hence tracking it by digest.
 - name: mvance/unbound-rpi:latest
   watch_repo: false
