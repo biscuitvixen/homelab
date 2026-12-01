@@ -6,52 +6,66 @@ A modular, multi-purpose homelab infrastructure designed to run on both Proxmox 
 
 ```
 homelab/
-├── docker-compose.yml          # Main orchestration file with profile support
-├── .env.example                # Template for environment variables
-├── .gitignore                  # Git exclusions
-├── README.md                   # This file
+├── docker-compose.yml                  # Main orchestration file with profile support
+├── .env.example                        # Template for environment variables
+├── .gitignore                          # Git exclusions
+├── README.md                           # This file
 │
-├── services/                   # Individual service definitions
+├── services/                           # Individual service definitions
 │   ├── adguard.compose.yml             # DNS ad-blocking & filtering
-│   ├── caddy.compose.yml               # Reverse proxy with automatic HTTPS
-│   ├── homeassistant.compose.yml       # Home automation platform
-│   ├── homeassistant.md                # HA reverse proxy configuration
-│   ├── mosquitto.compose.yml           # MQTT broker for IoT
 │   ├── atuin.compose.yml               # Shell history sync server
-│   ├── portainer.compose.yml           # Docker container management UI
-│   ├── samba.compose.yml               # Network file sharing (optional)
-│   ├── vaultwarden.compose.yml         # Bitwarden-compatible password manager
-│   ├── tailscale.md                    # Tailscale host install and per-site flags
-│   ├── unbound.compose.yml             # Recursive DNS resolver
+│   ├── caddy.compose.yml               # Reverse proxy with automatic HTTPS
 │   ├── diun.compose.yml                # Image update notifier (no auto-updates)
 │   ├── diun.md                         # Diun setup & how to act on a notification
+│   ├── docker-socket-proxy.compose.yml # Read-only Docker API for Diun and Dozzle
 │   ├── dozzle.compose.yml              # Live container log viewer
+│   ├── homeassistant.compose.yml       # Home automation platform
+│   ├── homeassistant.md                # HA reverse proxy configuration
+│   ├── matter.compose.yml              # Matter controller (disabled)
+│   ├── mealie.compose.yml              # Recipe manager, built locally
+│   ├── mealie/
+│   │   └── Dockerfile                  # Rebuild pinned to NumPy 1.x for this CPU
+│   ├── mosquitto.compose.yml           # MQTT broker for IoT
+│   ├── portainer.compose.yml           # Docker container management UI (disabled)
+│   ├── scarlet.compose.yml             # Discord bot and its Lavalink audio server
+│   ├── scarlet.md                      # Scarlet first-run setup
+│   ├── tailscale.md                    # Tailscale host install and per-site flags
+│   ├── unbound.compose.yml             # Recursive DNS resolver
 │   ├── uptime-kuma.compose.yml         # Uptime monitoring & status page
-│   └── docker-socket-proxy.compose.yml # Read-only Docker API for Diun and Dozzle
+│   └── vaultwarden.compose.yml         # Bitwarden-compatible password manager
 │
-├── configs/                    # Service configuration files
+├── configs/                            # Service configuration files
 │   ├── caddy/
-│   │   └── Caddyfile          # Reverse proxy & internal TLS config
+│   │   └── Caddyfile                   # Reverse proxy & internal TLS config
+│   ├── diun/
+│   │   └── watch.yml                   # Images watched outside the Docker provider
 │   ├── mosquitto/
-│   │   └── mosquitto.conf     # MQTT broker configuration
+│   │   └── mosquitto.conf              # MQTT broker configuration
+│   ├── scarlet/
+│   │   ├── application.yml             # Lavalink configuration
+│   │   └── personality.md              # The bot's personality prompt
 │   └── unbound/
-│       └── unbound.conf       # DNS resolver configuration
+│       └── unbound.conf                # DNS resolver configuration
 │
-├── web/                        # Static websites served by Caddy
-│   └── lab.lan/               # Homelab dashboard
-│       ├── index.html         # Main page
-│       ├── app.js             # Vue 3 application
-│       ├── services.json      # Service links configuration
-│       └── styles.css         # Modern responsive styling
+├── web/                                # Static websites served by Caddy
+│   └── lab.lan/                        # Homelab dashboard
+│       ├── index.html                  # Main page
+│       ├── app.js                      # Vue 3 application
+│       ├── services.json               # Service links configuration
+│       ├── services-table.json         # Ports and addresses table
+│       └── styles.css                  # Modern responsive styling
 │
-├── backup/                     # Nightly restic backups (see backup/README.md)
-│   ├── lib.sh                 # Shared paths, container set, restic invocations
-│   ├── backup.sh              # Nightly job (systemd timer)
-│   └── backup-cli.sh          # Manual ops: snapshots, restore prep, dry runs
+├── backup/                             # Nightly restic backups
+│   ├── README.md                       # Backup design, restore steps
+│   ├── lib.sh                          # Shared paths, container set, restic invocations
+│   ├── backup.sh                       # Nightly job (systemd timer)
+│   └── backup-cli.sh                   # Manual ops: snapshots, restore prep, dry runs
 │
-└── scripts/                    # Maintenance scripts
-    ├── migrate-to-local.sh    # One-shot: move state off NFS onto $DATA
-    └── update.sh              # Update all services
+└── scripts/                            # Maintenance scripts
+    ├── check-updates.sh                # What needs updating, from Diun's database
+    ├── migrate-to-local.sh             # One-shot: move state off NFS onto $DATA
+    ├── MIGRATION.md                    # Runbook for the NFS to local storage cutover
+    └── update.sh                       # Update all services
 ```
 
 ## Storage Model
