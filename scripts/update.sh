@@ -10,7 +10,7 @@ if ! grep -q '^COMPOSE_PROFILES=' .env 2>/dev/null && [ -z "$COMPOSE_PROFILES" ]
     exit 1
 fi
 
-# Pull the latest images for all services
+# Pull the images the service files pin
 docker compose pull
 
 # Restart all services to apply updates
