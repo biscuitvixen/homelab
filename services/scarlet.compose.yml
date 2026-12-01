@@ -9,7 +9,8 @@
 # `docker login ghcr.io` on this host first, otherwise the pull fails.
 services:
   scarlet:
-    image: ghcr.io/biscuitvixen/scarlet:latest
+    # the tag names the release; the multi-arch index digest is what is pulled
+    image: ghcr.io/biscuitvixen/scarlet:1.0.0@sha256:75b5f629bca20b5352efe3b5ffaed1c9b05ca6646b2feb5dc18fb14f6b0c4fee
     container_name: scarlet
     restart: unless-stopped
     # Ceiling so one service cannot starve the other twelve on a 2 GB
@@ -44,7 +45,7 @@ services:
       - ../configs/scarlet/personality.md:/app/personality.md:ro
 
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:4
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2@sha256:87ae53e60dc147c9dddb28e126ce503a26bc8d1477ed8d99543614677882afff
     container_name: lavalink
     restart: unless-stopped
     # Ceiling so one service cannot starve the other twelve on a 2 GB

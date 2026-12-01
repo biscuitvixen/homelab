@@ -19,9 +19,10 @@ containers. The proxy grants exactly one permission, `CONTAINERS=1`.
 
 ## Profile
 
-`serv` and `pi`, the same profiles watchtower had. Both `diun` and
-`docker-socket-proxy` come up together; Diun waits for the proxy to report
-healthy.
+`serv` only; the replicas run no Diun of their own, and this host
+watches their images on their behalf (see `configs/diun/watch.yml`).
+Both `diun` and `docker-socket-proxy` come up together; Diun waits for
+the proxy to report healthy.
 
 ## First-run setup
 
@@ -91,19 +92,24 @@ no root privileges of its own.
   view against what's actually running and prints a table. The same data
   is written to the lab.lan dashboard by a systemd timer
   (`homelab-updates.timer`, 06:00 daily) as `updates.json`.
-- **Applying an update:** `./scripts/update.sh` pulls and recreates. That
-  is now the only thing that changes a running image.
+- **Applying an update:** every image is pinned by tag and digest, so a
+  notification means a newer release exists, not that the running tag
+  moved. Bump the tag and digest in the service file (`docker buildx
+  imagetools inspect <image:tag>` prints the digest), then
+  `./scripts/update.sh` pulls and recreates. That is the only thing
+  that changes a running image.
 - **Mealie is the exception.** It runs a locally built image that exists
   in no registry, so its container carries `diun.enable=false` and the
   upstream image is watched through `configs/diun/watch.yml` instead. A
-  notification for it means: bump the pinned `FROM` tag in
+  notification for it means: bump the pinned `FROM` tag and digest in
   `services/mealie/Dockerfile`, then
   `docker compose build mealie && docker compose up -d mealie`.
   Do not expect `update.sh` to move it.
 - **Tag filtering:** `DIUN_DEFAULTS_INCLUDETAGS` only accepts three-part
   semver (`v1.2.3` or `1.2.3`), and `MAXTAGS=1` reports just the newest.
   Without that filter every nightly and release-candidate tag arrives as
-  its own notification.
+  its own notification. Mosquitto's releases are tagged `x.y.z-alpine`,
+  so its container sets its own filter with a `diun.include_tags` label.
 - Diun's own database lives at `${DATA}/diun` and is deliberately **not**
   in the restic backup set: it is a cache of registry state that rebuilds
   itself on the next check.

@@ -145,7 +145,7 @@ for pair in "${PAIRS[@]}"; do
     run mkdir -p "$dst"
     if [[ "$dst" == "$DATA/tailscale/state" ]]; then
         # the old layout nested portainer's data inside tailscale's state dir
-        # (a since-fixed mistake in portainer.yml) - don't carry it across
+        # (a since-fixed mistake in portainer.compose.yml) - don't carry it across
         run rsync -a --info=progress2 --exclude=portainer "$src"/ "$dst"/
     else
         run rsync -a --info=progress2 "$src"/ "$dst"/

@@ -2,7 +2,7 @@ services:
 
   unbound:
     extends:
-      file: ./services/unbound.yml
+      file: ./services/unbound.compose.yml
       service: unbound
     profiles: ["serv", "replica"]
     networks:
@@ -10,7 +10,7 @@ services:
 
   adguard:
     extends:
-      file: ./services/adguard.yml
+      file: ./services/adguard.compose.yml
       service: adguard
     depends_on:
       unbound:
@@ -21,7 +21,7 @@ services:
 
   caddy:
     extends:
-      file: ./services/caddy.yml
+      file: ./services/caddy.compose.yml
       service: caddy
     profiles: ["serv", "replica"]
     networks:
@@ -29,25 +29,25 @@ services:
 
   homeassistant:
     extends:
-      file: ./services/homeassistant.yml
+      file: ./services/homeassistant.compose.yml
       service: homeassistant
     profiles: ["serv"]
 
   mosquitto:
     extends:
-      file: ./services/mosquitto.yml
+      file: ./services/mosquitto.compose.yml
       service: mosquitto
     profiles: ["serv"]
 
 #  matter-server:
 #    extends:
-#      file: ./services/matter.yml
+#      file: ./services/matter.compose.yml
 #      service: matter-server
 #    profiles: ["serv"]
 
   atuin:
     extends:
-      file: ./services/atuin.yml
+      file: ./services/atuin.compose.yml
       service: atuin
     profiles: ["serv"]
     networks:
@@ -55,7 +55,7 @@ services:
 
   vaultwarden:
     extends:
-      file: ./services/vaultwarden.yml
+      file: ./services/vaultwarden.compose.yml
       service: vaultwarden
     profiles: ["serv", "replica"]
     networks:
@@ -63,7 +63,7 @@ services:
 
   mealie:
     extends:
-      file: ./services/mealie.yml
+      file: ./services/mealie.compose.yml
       service: mealie
     profiles: ["serv"]
     networks:
@@ -71,7 +71,7 @@ services:
 
   docker-socket-proxy:
     extends:
-      file: ./services/docker-socket-proxy.yml
+      file: ./services/docker-socket-proxy.compose.yml
       service: docker-socket-proxy
     profiles: ["serv"]
     networks:
@@ -79,7 +79,7 @@ services:
 
   diun:
     extends:
-      file: ./services/diun.yml
+      file: ./services/diun.compose.yml
       service: diun
     depends_on:
       docker-socket-proxy:
@@ -91,7 +91,7 @@ services:
 
   dozzle:
     extends:
-      file: ./services/dozzle.yml
+      file: ./services/dozzle.compose.yml
       service: dozzle
     depends_on:
       docker-socket-proxy:
@@ -103,7 +103,7 @@ services:
 
   uptime-kuma:
     extends:
-      file: ./services/uptime-kuma.yml
+      file: ./services/uptime-kuma.compose.yml
       service: uptime-kuma
     profiles: ["serv"]
     networks:
@@ -111,7 +111,7 @@ services:
 
   lavalink:
     extends:
-      file: ./services/scarlet.yml
+      file: ./services/scarlet.compose.yml
       service: lavalink
     profiles: ["serv"]
     networks:
@@ -119,7 +119,7 @@ services:
 
   scarlet:
     extends:
-      file: ./services/scarlet.yml
+      file: ./services/scarlet.compose.yml
       service: scarlet
     depends_on:
       lavalink:
@@ -130,7 +130,7 @@ services:
 
   # portainer:
   #   extends:
-  #     file: ./services/portainer.yml
+  #     file: ./services/portainer.compose.yml
   #     service: portainer
   #   # profiles: ["serv"]
   #   networks:

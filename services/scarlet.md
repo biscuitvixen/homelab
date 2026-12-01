@@ -24,9 +24,9 @@ docker compose up -d scarlet lavalink
    docker run --rm -v homelab_scarlet_lavalink_plugins:/p alpine chown -R 322:322 /p
    ```
    (Confirm the exact volume name with `docker volume ls | grep scarlet`.)
-4. **Pre-create the bot's data dir.** The bot runs as uid 1000, but Docker creates the `${DATA}/scarlet` bind mount as root on first `up`, so its SQLite DB fails with `unable to open database file` until:
+4. **Pre-create the bot's data dir.** The bot runs as uid 65532, but Docker creates the `${DATA}/scarlet` bind mount as root on first `up`, so its SQLite DB fails with `unable to open database file` until:
    ```sh
-   sudo mkdir -p /var/lib/homelab/scarlet && sudo chown 1000:1000 /var/lib/homelab/scarlet
+   sudo mkdir -p /var/lib/homelab/scarlet && sudo chown 65532:65532 /var/lib/homelab/scarlet
    ```
    Then `docker compose up -d scarlet`.
 5. **YouTube OAuth.** Start with `SCARLET_YOUTUBE_OAUTH_REFRESH_TOKEN` blank, watch `docker compose logs -f lavalink` for a device-link URL and code, authorise with a **burner** Google account (never your main one), then paste the refresh token it logs into `.env` and restart.
@@ -37,4 +37,10 @@ docker compose up -d scarlet lavalink
 - `diun` (already in this stack) notifies you on Discord when the app's CI publishes a new bot image. Nothing updates on its own; apply it with `./scripts/update.sh` when you're ready.
 - Personality lives in `configs/scarlet/personality.md`; edit it and the next reply uses it, no restart needed.
 - Lavalink config is `configs/scarlet/application.yml`; the OAuth token is injected from `.env`, not stored there.
-- `SCARLET_MUSIC_ENABLED=false` drops the music cog and stops the bot contacting Lavalink, but it does **not** stop `lavalink` itself: the two share the `ai` compose profile, and the bot's `depends_on` still waits for it to report healthy. Reclaiming its ~295 MB means giving Lavalink a profile of its own and dropping that `depends_on` as well. Worth doing only if nobody uses `/play`.
+- Images up to the October 2026 builds ran as uid 1000; from v1.0.0 the bot runs as uid 65532. A data dir written by an older image is read-only to the new one, and the first timezone write fails, until it is re-owned once with the bot stopped. The docker group is enough, no sudo needed. Copy `scarlet.db` aside first:
+  ```sh
+  docker compose stop scarlet
+  docker run --rm -v /var/lib/homelab/scarlet:/d alpine chown -R 65532:65532 /d
+  docker compose up -d scarlet
+  ```
+- `SCARLET_MUSIC_ENABLED=false` drops the music cog and stops the bot contacting Lavalink, but it does **not** stop `lavalink` itself: both sit in the `serv` profile, and the bot's `depends_on` still waits for Lavalink to report healthy. Reclaiming its ~295 MB means giving Lavalink a profile of its own and dropping that `depends_on` as well. Worth doing only if nobody uses `/play`.
