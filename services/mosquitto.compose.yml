@@ -6,6 +6,9 @@ services:
   mosquitto:
     image: eclipse-mosquitto:2.1.2-alpine@sha256:38c0da4f2ef84284d47b3b3eeea1cb3bdeabe81ee10caf0cd5c5ff61ee3ea408
     container_name: mosquitto
+    labels:
+      # releases are tagged x.y.z-alpine, which Diun's default filter skips
+      diun.include_tags: "^\\d+\\.\\d+\\.\\d+-alpine$$"
     ports:
       - "1883:1883"
       - "9001:9001"

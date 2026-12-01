@@ -1,9 +1,6 @@
 # Images Diun should watch that have no running container of their own.
-# The Docker provider covers everything else automatically.
-#
-# Repo scanning is off globally (see services/diun.compose.yml), so any entry that
-# wants "what is the newest released version" has to ask for it here, along
-# with the tag filtering that makes the answer useful.
+# The Docker provider covers everything else, scanning each repository
+# with the defaults in services/diun.compose.yml.
 
 # Mealie runs as a locally built image (mealie-local:...), which exists in
 # no registry and so cannot be watched through the Docker provider. Its
@@ -18,17 +15,6 @@
   # Three-part semver only, or every rc and nightly tag becomes a release.
   include_tags:
     - ^v?\d+\.\d+\.\d+$
-
-# Scarlet is pinned to a release tag and digest, so the digest of the tag
-# she runs never moves and the Docker provider never reports anything.
-# Scanning the repository for the newest release, as for mealie, is the
-# signal that a new version exists.
-- name: ghcr.io/biscuitvixen/scarlet
-  watch_repo: true
-  sort_tags: semver
-  max_tags: 1
-  include_tags:
-    - ^\d+\.\d+\.\d+$
 
 # The replicas run the arm build of unbound, a different image name from
 # the amd64 one running here. Diun does not run on the replicas, so this
