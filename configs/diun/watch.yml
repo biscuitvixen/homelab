@@ -1,7 +1,7 @@
 # Images Diun should watch that have no running container of their own.
 # The Docker provider covers everything else automatically.
 #
-# Repo scanning is off globally (see services/diun.yml), so any entry that
+# Repo scanning is off globally (see services/diun.compose.yml), so any entry that
 # wants "what is the newest released version" has to ask for it here, along
 # with the tag filtering that makes the answer useful.
 

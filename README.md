@@ -12,22 +12,22 @@ homelab/
 ├── README.md                   # This file
 │
 ├── services/                   # Individual service definitions
-│   ├── adguard.yml            # DNS ad-blocking & filtering
-│   ├── caddy.yml              # Reverse proxy with automatic HTTPS
-│   ├── homeassistant.yml      # Home automation platform
-│   ├── homeassistant.md       # HA reverse proxy configuration
-│   ├── mosquitto.yml          # MQTT broker for IoT
-│   ├── atuin.yml              # Shell history sync server
-│   ├── portainer.yml          # Docker container management UI
-│   ├── samba.yml              # Network file sharing (optional)
-│   ├── vaultwarden.yml        # Bitwarden-compatible password manager
-│   ├── tailscale.md           # Tailscale host install and per-site flags
-│   ├── unbound.yml            # Recursive DNS resolver
-│   ├── diun.yml               # Image update notifier (no auto-updates)
-│   ├── diun.md                # Diun setup & how to act on a notification
-│   ├── dozzle.yml             # Live container log viewer
-│   ├── uptime-kuma.yml        # Uptime monitoring & status page
-│   └── docker-socket-proxy.yml # Read-only Docker API for Diun and Dozzle
+│   ├── adguard.compose.yml             # DNS ad-blocking & filtering
+│   ├── caddy.compose.yml               # Reverse proxy with automatic HTTPS
+│   ├── homeassistant.compose.yml       # Home automation platform
+│   ├── homeassistant.md                # HA reverse proxy configuration
+│   ├── mosquitto.compose.yml           # MQTT broker for IoT
+│   ├── atuin.compose.yml               # Shell history sync server
+│   ├── portainer.compose.yml           # Docker container management UI
+│   ├── samba.compose.yml               # Network file sharing (optional)
+│   ├── vaultwarden.compose.yml         # Bitwarden-compatible password manager
+│   ├── tailscale.md                    # Tailscale host install and per-site flags
+│   ├── unbound.compose.yml             # Recursive DNS resolver
+│   ├── diun.compose.yml                # Image update notifier (no auto-updates)
+│   ├── diun.md                         # Diun setup & how to act on a notification
+│   ├── dozzle.compose.yml              # Live container log viewer
+│   ├── uptime-kuma.compose.yml         # Uptime monitoring & status page
+│   └── docker-socket-proxy.compose.yml # Read-only Docker API for Diun and Dozzle
 │
 ├── configs/                    # Service configuration files
 │   ├── caddy/
@@ -140,7 +140,7 @@ set without a `--profile` flag.
     months (see [services/diun.md](services/diun.md))
 - **Dozzle** - Live container logs at https://dozzle.lan
   - Reads through the socket proxy, so it can stream but never control
-  - Login required: logs can carry tokens (see `services/dozzle.yml`)
+  - Login required: logs can carry tokens (see `services/dozzle.compose.yml`)
 - **Uptime Kuma** - Uptime monitoring and status page at https://status.lan
   - Reads Docker through a read-only socket proxy
 
