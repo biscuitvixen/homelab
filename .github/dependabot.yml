@@ -1,0 +1,37 @@
+# Image updates arrive as pull requests against the tag@digest pins in
+# the compose files. Merging one changes nothing on a host until it is
+# pulled there and ./scripts/update.sh recreates the containers.
+version: 2
+updates:
+  # Dependabot reads only files named like compose.yml or *.compose.yml,
+  # hence the service file names.
+  - package-ecosystem: docker-compose
+    directories:
+      - /
+      - /services
+    schedule:
+      interval: monthly
+    # A compromised release is usually caught and pulled within days.
+    cooldown:
+      default-days: 7
+    # A major version is a migration to plan, not a monthly bump: the
+    # floating :2 and :4 tags held these back before the pins did.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      images:
+        patterns: ["*"]
+
+  # Mealie's base image, kept apart from the group: it is rebuilt rather
+  # than pulled, and a new release has to be checked on this host's
+  # pre-SSE4.2 CPU before it is merged (see services/mealie/Dockerfile).
+  - package-ecosystem: docker
+    directory: /services/mealie
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
