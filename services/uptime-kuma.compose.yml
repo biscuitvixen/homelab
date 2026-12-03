@@ -9,7 +9,7 @@
 # baseline, not a config fault.
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2.5.5@sha256:c74379ac4509ce2d2c2633f509e67003ee2e45b6e995c5e43fc101f45a0e1fbe
+    image: louislam/uptime-kuma:2.5.12@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a
     container_name: uptime-kuma
     restart: unless-stopped
     # Ceiling so one service cannot starve the others on a 2 GB host.
