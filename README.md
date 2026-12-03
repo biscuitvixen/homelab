@@ -68,7 +68,7 @@ homelab/
     ├── check-updates.sh                # What needs updating, from Diun's database
     ├── migrate-to-local.sh             # One-shot: move state off NFS onto $DATA
     ├── MIGRATION.md                    # Runbook for the NFS to local storage cutover
-    └── update.sh                       # Update all services
+    └── update.sh                       # Deploy the pinned images
 ```
 
 ## Storage Model
@@ -152,7 +152,8 @@ set without a `--profile` flag.
 ### Management & Monitoring
 - **Diun** - Image update notifier
   - Checks every 6 hours, notifies on Discord
-  - **Never updates anything**; you apply updates with `./scripts/update.sh`
+  - **Never updates anything**; updates arrive as Dependabot pull requests
+    and are deployed with `./scripts/update.sh`
   - Replaced Watchtower after an unattended update broke mealie for three
     months (see [services/diun.md](services/diun.md))
 - **Dozzle** - Live container logs at https://dozzle.lan
@@ -317,11 +318,14 @@ See what's actually outstanding:
 Compares what's running against what Diun has found. The same list appears
 on the lab.lan dashboard, refreshed daily at 06:00 by `homelab-updates.timer`.
 
-Apply them:
+Apply them by merging the Dependabot pull request that pins the new
+release, then on the host:
 ```bash
+git pull
 ./scripts/update.sh
 ```
-Pulls latest images and restarts services.
+The script pulls the pinned images and recreates only the containers that
+changed. A failed pull stops it before anything restarts.
 
 ### Reload Caddy
 After editing the Caddyfile, reload without downtime:
