@@ -1,25 +1,15 @@
 services:
   mealie:
-    # Built locally rather than pulled: NumPy 2.x SIGILLs on this host's
-    # pre-SSE4.2 CPU. See services/mealie/Dockerfile for the full story.
-    build:
-      context: ./mealie
-    image: mealie-local:v3.27.0-numpy1
+    # Upstream Mealie with NumPy rebuilt for this host's pre-SSE4.2 CPU,
+    # on which upstream's own image dies with SIGILL at startup. Tested on
+    # an emulated K10 before each release; see
+    # https://github.com/biscuitvixen/mealie-legacy-cpu.
+    image: ghcr.io/biscuitvixen/mealie-legacy-cpu:v3.31.0@sha256:fe9dfe44be37529c929e68e18c2838c6322c297d705b644b378320bfc72ddce0
     container_name: mealie
     restart: unless-stopped
     # Ceiling so one service cannot starve the other twelve on a 2 GB
     # host. Measured ~324 MB.
     mem_limit: 512m
-    labels:
-      # This image is built locally and exists in no registry, so Diun's
-      # Docker provider has nothing to check and would only log errors.
-      # The upstream image is watched via configs/diun/watch.yml instead;
-      # acting on that notification means bumping the pinned FROM tag and
-      # rebuilding, not pulling.
-      diun.enable: "false"
-      # Read by scripts/check-updates.sh: the upstream this local image is
-      # built from, so the update list can still show what's available.
-      homelab.watch-image: "ghcr.io/mealie-recipes/mealie"
     # Remove port publishing - only accessible via Caddy
     # Re-added for now
     ports:

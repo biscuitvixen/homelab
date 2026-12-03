@@ -2,7 +2,7 @@
 # not update anything, which is the entire point: it replaced watchtower
 # after an unattended update walked mealie into a build that SIGILLs on
 # this host's pre-SSE4.2 CPU and left it crash-looping for three months
-# (see services/mealie/Dockerfile). Updates are now applied by hand with
+# (see services/diun.md). Updates are now applied by hand with
 # scripts/update.sh, on your schedule.
 #
 # Mirrors the working setup on atlas. Talks to Docker through
@@ -34,8 +34,8 @@ services:
       DIUN_PROVIDERS_DOCKER: "true"
       DIUN_PROVIDERS_DOCKER_ENDPOINT: "tcp://docker-socket-proxy:2375"
       DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: "true"
-      # Images watched without a corresponding container, e.g. the
-      # upstream mealie image we rebuild locally.
+      # Images watched without a corresponding container, such as the
+      # replicas' arm build of unbound.
       DIUN_PROVIDERS_FILE_FILENAME: "/watch.yml"
 
       # Every image is pinned to a release tag and digest, so the digest

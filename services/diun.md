@@ -98,13 +98,10 @@ no root privileges of its own.
   imagetools inspect <image:tag>` prints the digest), then
   `./scripts/update.sh` pulls and recreates. That is the only thing
   that changes a running image.
-- **Mealie is the exception.** It runs a locally built image that exists
-  in no registry, so its container carries `diun.enable=false` and the
-  upstream image is watched through `configs/diun/watch.yml` instead. A
-  notification for it means: bump the pinned `FROM` tag and digest in
-  `services/mealie/Dockerfile`, then
-  `docker compose build mealie && docker compose up -d mealie`.
-  Do not expect `update.sh` to move it.
+- **Mealie** runs [mealie-legacy-cpu][mlc], upstream Mealie with NumPy
+  rebuilt for this host's CPU, published under the upstream tags. It
+  updates like any other image, but a new tag appears only once that
+  repository has built and tested the release, so it trails upstream.
 - **Tag filtering:** `DIUN_DEFAULTS_INCLUDETAGS` only accepts three-part
   semver (`v1.2.3` or `1.2.3`), and `MAXTAGS=1` reports just the newest.
   Without that filter every nightly and release-candidate tag arrives as
@@ -113,3 +110,5 @@ no root privileges of its own.
 - Diun's own database lives at `${DATA}/diun` and is deliberately **not**
   in the restic backup set: it is a cache of registry state that rebuilds
   itself on the next check.
+
+[mlc]: https://github.com/biscuitvixen/mealie-legacy-cpu

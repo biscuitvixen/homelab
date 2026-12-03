@@ -2,20 +2,6 @@
 # The Docker provider covers everything else, scanning each repository
 # with the defaults in services/diun.compose.yml.
 
-# Mealie runs as a locally built image (mealie-local:...), which exists in
-# no registry and so cannot be watched through the Docker provider. Its
-# container carries diun.enable=false; this entry watches the upstream
-# image instead, so a new release still reaches you. Acting on it means
-# bumping the pinned FROM tag in services/mealie/Dockerfile and rebuilding,
-# not pulling.
-- name: ghcr.io/mealie-recipes/mealie
-  watch_repo: true
-  sort_tags: semver
-  max_tags: 1
-  # Three-part semver only, or every rc and nightly tag becomes a release.
-  include_tags:
-    - ^v?\d+\.\d+\.\d+$
-
 # The replicas run the arm build of unbound, a different image name from
 # the amd64 one running here. Diun does not run on the replicas, so this
 # host watches the image on their behalf. It publishes a moving :latest
