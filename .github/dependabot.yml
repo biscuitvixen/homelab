@@ -12,6 +12,8 @@ updates:
     schedule:
       interval: monthly
     # A compromised release is usually caught and pulled within days.
+    # Dependabot dates releases on Docker Hub only and lets ghcr.io images
+    # through at once, so those pull requests wait a week before merging.
     cooldown:
       default-days: 7
     # A major version is a migration to plan, not a monthly bump: the
@@ -22,16 +24,3 @@ updates:
     groups:
       images:
         patterns: ["*"]
-
-  # Mealie's base image, kept apart from the group: it is rebuilt rather
-  # than pulled, and a new release has to be checked on this host's
-  # pre-SSE4.2 CPU before it is merged (see services/mealie/Dockerfile).
-  - package-ecosystem: docker
-    directory: /services/mealie
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 7
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]

@@ -58,16 +58,15 @@ if [ "$(jq -r '(.images // []) | length' <<<"$diun_raw")" = "0" ]; then
 fi
 
 # Running containers, with the digest of the image each one was started
-# from. A container built locally has no RepoDigest at all, which is how
-# we spot mealie.
+# from. A container built locally has no RepoDigest at all.
 rows=""
 while IFS= read -r name; do
   [ -n "$name" ] || continue
   ref="$(docker inspect -f '{{.Config.Image}}' "$name" 2>/dev/null || echo "")"
   label="$(docker inspect -f '{{index .Config.Labels "diun.enable"}}' "$name" 2>/dev/null || echo "")"
   # Locally built images have no upstream to look up. homelab.watch-image
-  # names the registry image they are derived from, so mealie can still
-  # show "running v3.19.2, available v3.22.0" instead of a blank row.
+  # names the registry image one is derived from, so its row can still
+  # show "running v3.19.2, available v3.22.0" instead of a blank.
   watch_as="$(docker inspect -f '{{index .Config.Labels "homelab.watch-image"}}' "$name" 2>/dev/null || echo "")"
   [ "$watch_as" = "<no value>" ] && watch_as=""
   img_id="$(docker inspect -f '{{.Image}}' "$name" 2>/dev/null || echo "")"
@@ -161,7 +160,7 @@ count="$(jq -r '.count' <<<"$report")"
 total="$(jq -r '.services | length' <<<"$report")"
 printf '\n%s of %s services have updates available.\n' "$count" "$total"
 if [ "$count" != "0" ]; then
-  printf 'Apply with ./scripts/update.sh (mealie is built by hand, see services/diun.md).\n'
+  printf 'Apply with ./scripts/update.sh.\n'
 fi
 printf '\n'
 

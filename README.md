@@ -27,9 +27,7 @@ homelab/
 │   ├── homeassistant.compose.yml       # Home automation platform
 │   ├── homeassistant.md                # HA reverse proxy configuration
 │   ├── matter.compose.yml              # Matter controller (disabled)
-│   ├── mealie.compose.yml              # Recipe manager, built locally
-│   ├── mealie/
-│   │   └── Dockerfile                  # Rebuild pinned to NumPy 1.x for this CPU
+│   ├── mealie.compose.yml              # Recipe manager, rebuilt for this CPU
 │   ├── mosquitto.compose.yml           # MQTT broker for IoT
 │   ├── portainer.compose.yml           # Docker container management UI (disabled)
 │   ├── scarlet.compose.yml             # Discord bot and its Lavalink audio server
@@ -324,9 +322,6 @@ Apply them:
 ./scripts/update.sh
 ```
 Pulls latest images and restarts services.
-
-Mealie is the exception: it's built locally for this host's CPU, so it needs
-its pinned tag bumped and a rebuild. See [services/diun.md](services/diun.md).
 
 ### Reload Caddy
 After editing the Caddyfile, reload without downtime:
