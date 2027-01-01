@@ -4,7 +4,7 @@ services:
     # on which upstream's own image dies with SIGILL at startup. Tested on
     # an emulated K10 before each release; see
     # https://github.com/biscuitvixen/mealie-legacy-cpu.
-    image: ghcr.io/biscuitvixen/mealie-legacy-cpu:v3.31.0@sha256:fe9dfe44be37529c929e68e18c2838c6322c297d705b644b378320bfc72ddce0
+    image: ghcr.io/biscuitvixen/mealie-legacy-cpu:v3.32.0@sha256:7c85ad78926af5ef295785117bdedb49e105621c6a69697131b20ca29c4b8065
     container_name: mealie
     restart: unless-stopped
     # Ceiling so one service cannot starve the other twelve on a 2 GB

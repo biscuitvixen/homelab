@@ -12,7 +12,7 @@
 # The file holds a bcrypt hash, not the password, and lives outside git.
 services:
   dozzle:
-    image: amir20/dozzle:v11.5.0@sha256:74600d62dd73a72a5d36fbd0c98af649203df921d74310b7ed383ef63392358e
+    image: amir20/dozzle:v11.6.6@sha256:c3760318c983f5766db1999e100b26bbc7772e9625afeb9ea2ee1b85b45b89a9
     container_name: dozzle
     restart: unless-stopped
     init: true
